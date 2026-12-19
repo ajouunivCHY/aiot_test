@@ -9,7 +9,15 @@ tar -xf CharadesEgo_v1_480.tar && cd ../..
 
 ##실험
 
-# 테스트 분할에서 3인칭·1인칭 쌍 10개 (영상 20개)
 python memory_gpu.py --video data/CharadesEgo/CharadesEgo_v1_480 \
   --split-csv data/CharadesEgo/CharadesEgo/CharadesEgo_v1_test.csv \
   --pairs-only --max-videos 20 --model vgg16 --csv results/charadesego_vgg16.csv
+  
+python memory_gpu.py --video data/CharadesEgo/CharadesEgo_v1_480 \
+  --split-csv data/CharadesEgo/CharadesEgo/CharadesEgo_v1_test.csv \
+  --pairs-only --max-videos 60 --reuse-border --no-fp16 \
+  --csv results/charadesego_vgg16_30pairs.csv
+
+python memory_kernel.py --video data/CharadesEgo/CharadesEgo_v1_480 \
+  --split-csv data/CharadesEgo/CharadesEgo/CharadesEgo_v1_test.csv \
+  --pairs-only --max-videos 60 --skip-others --csv results/kernel_vs_orig.csv
